@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il était une fois nous</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="soundIntro" src="intro-open.mp3" preload="auto"></audio>
+  <audio id="soundFlip" src="page-flip.mp3" preload="auto"></audio>
+  <audio id="soundTyping" src="typing.mp3" preload="auto"></audio>
+  <audio id="soundAmbient" src="ambient-soft.mp3" preload="auto" loop></audio>
+
+  <div id="introScene" class="scene active">
+    <div class="intro-overlay"></div>
+    <div class="intro-content">
+      <p class="intro-small">Une histoire vraie</p>
+      <h1 id="introTitle">Il était une fois…</h1>
+      <p class="intro-hint">Clique pour faire apparaître le livre</p>
+    </div>
+  </div>
+
+  <div id="bookScene" class="scene hidden">
+    <div class="book-stage">
+      <div id="closedBook" class="closed-book">
+        <div class="closed-book-glow"></div>
+        <div class="closed-book-inner">
+          <div class="cover-ornament top"></div>
+          <p class="cover-kicker">Youssef &amp; Kholoud</p>
+          <h1 class="cover-title">Il était une fois nous</h1>
+          <p class="cover-subtitle">Le début de quelque chose de beau</p>
+          <div class="cover-heart">♥</div>
+          <p class="cover-year">2026</p>
+          <p class="cover-action">Clique pour ouvrir</p>
+          <div class="cover-ornament bottom"></div>
+        </div>
+      </div>
+
+      <div id="openBook" class="open-book hidden">
+        <div class="book-shadow"></div>
+
+        <div class="book-toolbar">
+          <div class="toolbar-left">
+            <span class="toolbar-title">Il était une fois nous</span>
+          </div>
+          <div class="toolbar-right">
+            <button id="backSummaryBtn" class="ghost-btn hidden" type="button">Sommaire</button>
+          </div>
+        </div>
+
+        <div id="summarySpread" class="spread summary-spread active">
+          <div class="page-left paper summary-left">
+            <p class="chapter-label">Sommaire</p>
+            <h2>Nos premières pages</h2>
+            <p class="summary-text">
+              La première fois, les premiers détails, les premiers moments qui ont compté.
+            </p>
+
+            <div class="summary-note">
+              Première lecture obligatoire du début à la fin.
+            </div>
+
+            <button id="startReadingBtn" class="romantic-btn" type="button">
+              Commencer le chapitre 1
+            </button>
+          </div>
+
+          <div class="page-right paper summary-right">
+            <div class="summary-list">
+              <div class="summary-item active-item">
+                <span class="summary-index">01</span>
+                <div>
+                  <h3>Les premières rencontres</h3>
+                  <p>Le café, le match, le début de la flamme.</p>
+                </div>
+              </div>
+
+              <div class="summary-item locked">
+                <span class="summary-index">02</span>
+                <div>
+                  <h3>À venir…</h3>
+                  <p>Les prochaines pages attendent encore d’être écrites.</p>
+                </div>
+              </div>
+
+              <div class="summary-item locked">
+                <span class="summary-index">03</span>
+                <div>
+                  <h3>À venir…</h3>
+                  <p>Le livre ne fait que commencer.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="spread1" class="spread chapter-spread hidden">
+          <div class="page-left paper">
+            <p class="chapter-label">Chapitre 1</p>
+            <h2>Notre première rencontre</h2>
+
+            <div class="photo-collage first-meeting-collage">
+              <figure class="photo-frame big tilt-left">
+                <img src="photo1.jpg" alt="Première photo ensemble 1" />
+              </figure>
+              <figure class="photo-frame wide tilt-right">
+                <img src="photo2.jpg" alt="Première photo ensemble 2" />
+              </figure>
+              <figure class="photo-frame small tilt-left">
+                <img src="photo3.jpg" alt="Première photo ensemble 3" />
+              </figure>
+            </div>
+          </div>
+
+          <div class="page-right paper">
+            <div class="story-block">
+              <p class="story-tag">Point 1</p>
+              <h3>Le café, le match, et déjà une flamme</h3>
+              <p>
+                Notre première photo ensemble.
+                C’était dans un café, pendant le match de la CAN :
+                <strong>Maroc vs Tanzanie</strong>.
+              </p>
+              <p>
+                J’aurais pu aller au stade.
+                Mais ce jour-là, j’ai préféré rester avec toi.
+              </p>
+              <p>
+                À ce moment-là, il n’y avait peut-être pas encore tout…
+                mais il y avait déjà quelque chose.
+                Une vraie flamme.
+              </p>
+
+              <div class="typed-date" data-text="4 janvier 2026"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="spread2" class="spread chapter-spread hidden">
+          <div class="page-left paper">
+            <p class="chapter-label">Chapitre 1</p>
+            <h2>Le K dans la haircut</h2>
+
+            <figure class="photo-frame tall center-frame">
+              <img src="photo4.jpg" alt="Initiale K dans la haircut" />
+            </figure>
+          </div>
+
+          <div class="page-right paper">
+            <div class="story-block">
+              <p class="story-tag">Point 2</p>
+              <h3>La première fois que j’ai mis ton initiale</h3>
+              <p>
+                Au début, c’était juste une idée.
+                Mais en vrai, ça représentait déjà beaucoup plus que ça.
+              </p>
+              <p>
+                La première fois que j’ai mis ton <strong>initiale K</strong>
+                dans ma haircut.
+              </p>
+
+              <div class="mini-gallery four">
+                <figure class="photo-frame mini"><img src="photo5.jpg" alt="Haircut détail 1" /></figure>
+                <figure class="photo-frame mini"><img src="photo6.jpg" alt="Haircut détail 2" /></figure>
+                <figure class="photo-frame mini"><img src="photo7.jpg" alt="Haircut détail 3" /></figure>
+                <figure class="photo-frame mini"><img src="photo8.jpg" alt="Haircut détail 4" /></figure>
+              </div>
+
+              <div class="typed-date" data-text="12 janvier 2026"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="spread3" class="spread chapter-spread hidden">
+          <div class="page-left paper">
+            <p class="chapter-label">Chapitre 1</p>
+            <h2>Les détails qu’on n’oublie pas</h2>
+
+            <figure class="photo-frame wide center-frame">
+              <img src="photo9.jpg" alt="Photo miroir ensemble" />
+            </figure>
+
+            <div class="story-block small-top">
+              <p class="story-tag">Point 3</p>
+              <h3>La première fois qu’on a comparé notre taille</h3>
+              <p>
+                Et oui… ça nous gênait toujours un peu,
+                parce que t’es plus grande que moi de 3 cm.
+              </p>
+            </div>
+          </div>
+
+          <div class="page-right paper">
+            <div class="video-stack">
+              <div class="video-card">
+                <video src="video1.mp4" controls playsinline></video>
+                <p>La première fois qu’on a comparé notre taille.</p>
+              </div>
+
+              <div class="video-card">
+                <video src="video2.mp4" controls playsinline></video>
+                <p>Malgré ça, tu me tenais toujours la main devant tout le monde.</p>
+              </div>
+
+              <div class="video-card">
+                <video src="video3.mp4" controls playsinline></video>
+                <p>Juste nous.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="spread4" class="spread chapter-spread hidden">
+          <div class="page-left paper">
+            <p class="chapter-label">Chapitre 1</p>
+            <h2>La nuit des lectures</h2>
+
+            <figure class="photo-frame tall center-frame">
+              <img src="photo10.jpg" alt="Nuit des lectures" />
+            </figure>
+          </div>
+
+          <div class="page-right paper">
+            <div class="story-block">
+              <p class="story-tag">Point 4</p>
+              <h3>Une des meilleures soirées</h3>
+              <p>
+                La nuit des lectures…
+                une des meilleures soirées qu’on a passées ensemble.
+              </p>
+              <p>
+                Et en plus, comme par pur hasard,
+                la prof nous avait mis dans la même classe.
+              </p>
+              <p>
+                On était censés surveiller…
+                mais en vrai on n’était pas imposants du tout.
+              </p>
+              <p>
+                On a surtout mangé leurs bonbons.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="spread5" class="spread chapter-spread hidden">
+          <div class="page-left paper end-page">
+            <p class="chapter-label">Fin du chapitre 1</p>
+            <h2>Les premières pages de nous</h2>
+            <p>
+              Et ce n’était que le début.
+            </p>
+          </div>
+
+          <div class="page-right paper end-page">
+            <p class="story-tag">À suivre…</p>
+            <h3>Le sommaire est maintenant débloqué</h3>
+            <p>
+              Cette fois, tu peux revenir dessus librement.
+            </p>
+            <button id="returnSummaryBtn" class="romantic-btn" type="button">
+              Retour au sommaire
+            </button>
+          </div>
+        </div>
+
+        <div class="book-navigation">
+          <button id="prevBtn" class="nav-btn" type="button">←</button>
+          <p id="pageIndicator">Sommaire</p>
+          <button id="nextBtn" class="nav-btn" type="button">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
